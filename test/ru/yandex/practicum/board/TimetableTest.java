@@ -73,9 +73,9 @@ public class TimetableTest {
 
         timetable.addNewTrainingSession(singleTrainingSession);
 
-        List<TrainingSession> sessions13 = timetable.getTrainingSessionsForDayAndTime(DayOfWeek.MONDAY, new TimeOfDay(13, 0));
-        assertEquals(1, sessions13.size());
-        assertEquals(singleTrainingSession, sessions13.getFirst());
+        List<TrainingSession> MondaySessionIn13 = timetable.getTrainingSessionsForDayAndTime(DayOfWeek.MONDAY, new TimeOfDay(13, 0));
+        assertEquals(1, MondaySessionIn13.size());
+        assertEquals(singleTrainingSession, MondaySessionIn13.getFirst());
 
         List<TrainingSession> sessions14 = timetable.getTrainingSessionsForDayAndTime(DayOfWeek.MONDAY, new TimeOfDay(14, 0));
         assertEquals(0, sessions14.size());
@@ -85,46 +85,46 @@ public class TimetableTest {
     void testMultipleSessionsSameTime() {
         Timetable timetable = new Timetable();
 
-        Group g1 = new Group("Группа 1", Age.CHILD, 60);
-        Group g2 = new Group("Группа 2", Age.ADULT, 60);
-        Group g3 = new Group("Группа 3", Age.ADULT, 120);
-        Coach c1 = new Coach("Иванов", "Иван", "Иванович");
-        Coach c2 = new Coach("Петров", "Пётр", "Петрович");
-        Coach c3 = new Coach("Сидоров", "Алексей", "Алексеевич");
+        Group firstGroup = new Group("Группа 1", Age.CHILD, 60);
+        Group secondGroup = new Group("Группа 2", Age.ADULT, 60);
+        Group thirdGroup = new Group("Группа 3", Age.ADULT, 120);
+        Coach firstCoach = new Coach("Иванов", "Иван", "Иванович");
+        Coach secondCoach = new Coach("Петров", "Пётр", "Петрович");
+        Coach thirdCoach = new Coach("Сидоров", "Алексей", "Алексеевич");
 
-        TrainingSession s1 = new TrainingSession(g1, c1, DayOfWeek.WEDNESDAY, new TimeOfDay(18, 0));
-        TrainingSession s2 = new TrainingSession(g2, c2, DayOfWeek.WEDNESDAY, new TimeOfDay(18, 0));
-        TrainingSession s3 = new TrainingSession(g3, c3, DayOfWeek.WEDNESDAY, new TimeOfDay(18, 0));
+        TrainingSession firstWednesdaySession = new TrainingSession(firstGroup, firstCoach, DayOfWeek.WEDNESDAY, new TimeOfDay(18, 0));
+        TrainingSession secondWednesdaySession = new TrainingSession(secondGroup, secondCoach, DayOfWeek.WEDNESDAY, new TimeOfDay(18, 0));
+        TrainingSession thirdWednesdaySession = new TrainingSession(thirdGroup, thirdCoach, DayOfWeek.WEDNESDAY, new TimeOfDay(18, 0));
 
-        timetable.addNewTrainingSession(s1);
-        timetable.addNewTrainingSession(s2);
-        timetable.addNewTrainingSession(s3);
+        timetable.addNewTrainingSession(firstWednesdaySession);
+        timetable.addNewTrainingSession(secondWednesdaySession);
+        timetable.addNewTrainingSession(thirdWednesdaySession);
 
-        List<TrainingSession> wed18 = timetable.getTrainingSessionsForDayAndTime(DayOfWeek.WEDNESDAY, new TimeOfDay(18, 0));
-        assertEquals(3, wed18.size());
-        assertTrue(wed18.contains(s1));
-        assertTrue(wed18.contains(s2));
-        assertTrue(wed18.contains(s3));
+        List<TrainingSession> wednesdaySessionsIn18 = timetable.getTrainingSessionsForDayAndTime(DayOfWeek.WEDNESDAY, new TimeOfDay(18, 0));
+        assertEquals(3, wednesdaySessionsIn18.size());
+        assertTrue(wednesdaySessionsIn18.contains(firstWednesdaySession));
+        assertTrue(wednesdaySessionsIn18.contains(secondWednesdaySession));
+        assertTrue(wednesdaySessionsIn18.contains(thirdWednesdaySession));
     }
 
     @Test
     void testCounterByCoaches() {
         Timetable timetable = new Timetable();
 
-        Group g1 = new Group("Группа 1", Age.CHILD, 60);
+        Group firstGroup = new Group("Группа 1", Age.CHILD, 60);
 
-        Coach c1 = new Coach("Иванов", "Иван", "Иванович");
-        Coach c2 = new Coach("Петров", "Пётр", "Петрович");
+        Coach firstCoach = new Coach("Иванов", "Иван", "Иванович");
+        Coach secondCoach = new Coach("Петров", "Пётр", "Петрович");
 
-        TrainingSession s1 = new TrainingSession(g1, c1, DayOfWeek.WEDNESDAY, new TimeOfDay(18, 0));
-        TrainingSession s2 = new TrainingSession(g1, c1, DayOfWeek.MONDAY, new TimeOfDay(18, 0));
-        TrainingSession s3 = new TrainingSession(g1, c1, DayOfWeek.FRIDAY, new TimeOfDay(18, 0));
-        TrainingSession s4 = new TrainingSession(g1, c2, DayOfWeek.MONDAY, new TimeOfDay(18, 0));
+        TrainingSession wednesdaySession = new TrainingSession(firstGroup, firstCoach, DayOfWeek.WEDNESDAY, new TimeOfDay(18, 0));
+        TrainingSession firstMondaySession = new TrainingSession(firstGroup, firstCoach, DayOfWeek.MONDAY, new TimeOfDay(18, 0));
+        TrainingSession fridaySession = new TrainingSession(firstGroup, firstCoach, DayOfWeek.FRIDAY, new TimeOfDay(18, 0));
+        TrainingSession secondMondaySession = new TrainingSession(firstGroup, secondCoach, DayOfWeek.MONDAY, new TimeOfDay(18, 0));
 
-        timetable.addNewTrainingSession(s1);
-        timetable.addNewTrainingSession(s2);
-        timetable.addNewTrainingSession(s3);
-        timetable.addNewTrainingSession(s4);
+        timetable.addNewTrainingSession(wednesdaySession);
+        timetable.addNewTrainingSession(firstMondaySession);
+        timetable.addNewTrainingSession(fridaySession);
+        timetable.addNewTrainingSession(secondMondaySession);
 
         List<CounterOfTrainings> result = timetable.getCountByCoaches();
         assertEquals(2, result.size());
@@ -161,20 +161,20 @@ public class TimetableTest {
     @Test
     void testMultipleCoachesSameTime() {
         Timetable timetable = new Timetable();
-        Group g1 = new Group("Дети", Age.CHILD, 60);
-        Group g2 = new Group("Взрослые", Age.ADULT, 60);
-        Group g3 = new Group("Подростки", Age.CHILD, 60);
+        Group firstGroup = new Group("Дети", Age.CHILD, 60);
+        Group secondGroup = new Group("Взрослые", Age.ADULT, 60);
+        Group thirdGroup = new Group("Подростки", Age.CHILD, 60);
 
-        Coach c1 = new Coach("А", "Б", "В");
-        Coach c2 = new Coach("Г", "Д", "Е");
-        Coach c3 = new Coach("Ж", "З", "И");
+        Coach firstCoach = new Coach("А", "Б", "В");
+        Coach secondCoach = new Coach("Г", "Д", "Е");
+        Coach thirdCoach = new Coach("Ж", "З", "И");
 
         TimeOfDay time = new TimeOfDay(18, 0);
         DayOfWeek day = DayOfWeek.MONDAY;
 
-        timetable.addNewTrainingSession(new TrainingSession(g1, c1, day, time));
-        timetable.addNewTrainingSession(new TrainingSession(g2, c2, day, time));
-        timetable.addNewTrainingSession(new TrainingSession(g3, c3, day, time));
+        timetable.addNewTrainingSession(new TrainingSession(firstGroup, firstCoach, day, time));
+        timetable.addNewTrainingSession(new TrainingSession(secondGroup,secondCoach , day, time));
+        timetable.addNewTrainingSession(new TrainingSession(thirdGroup, thirdCoach, day, time));
 
         List<CounterOfTrainings> result = timetable.getCountByCoaches();
         assertEquals(3, result.size());
